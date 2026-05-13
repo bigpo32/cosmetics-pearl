@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlamHub MUST - Beauty for Mbeya University Ladies</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+:root {
+--primary: #ff6b9d;
+--secondary: #c44569;
+--accent: #f8b500;
+--dark: #2c3e50;
+--light: #fff5f7;
+--white: #ffffff;
+--shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: 'Poppins', sans-serif;
+background: var(--light);
+color: var(--dark);
+overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+width: 10px;
+}
+::-webkit-scrollbar-track {
+background: var(--light);
+}
+::-webkit-scrollbar-thumb {
+background: var(--primary);
+border-radius: 5px;
+}
+
+/* Navigation */
+nav {
+position: fixed;
+top: 0;
+width: 100%;
+background: rgba(255, 255, 255, 0.95);
+backdrop-filter: blur(10px);
+z-index: 1000;
+padding: 15px 5%;
+box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+display: flex;
+justify-content: space-between;
+align-items: center;
+animation: slideDown 0.8s ease;
+}
+
+@keyframes slideDown {
+from { transform: translateY(-100%); }
+to { transform: translateY(0); }
+}
+
+.logo {
+font-family: 'Playfair Display', serif;
+font-size: 1.8rem;
+font-weight: 700;
+color: var(--primary);
+text-decoration: none;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.logo i {
+font-size: 1.5rem;
+animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.1); }
+}
+
+.nav-links {
+display: flex;
+gap: 30px;
+list-style: none;
+}
+
+.nav-links a {
+text-decoration: none;
+color: var(--dark);
+font-weight: 500;
+position: relative;
+transition: color 0.3s;
+}
+
+.nav-links a::after {
+content: '';
+position: absolute;
+bottom: -5px;
+left: 0;
+width: 0;
+height: 2px;
+background: var(--primary);
+transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+width: 100%;
+}
+
+.nav-links a:hover {
+color: var(--primary);
+}
+
+.cart-icon {
+position: relative;
+cursor: pointer;
+font-size: 1.3rem;
+color: var(--dark);
+}
+
+.cart-count {
+position: absolute;
+top: -8px;
+right: -8px;
+background: var(--primary);
+color: white;
+font-size: 0.7rem;
+width: 20px;
+height: 20px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.3); }
+}
+
+/* Hero Section */
+.hero {
+margin-top: 70px;
+min-height: 90vh;
+display: flex;
+align-items: center;
+justify-content: center;
+background: linear-gradient(135deg, #fff5f7 0%, #ffeef2 50%, #fff0f3 100%);
+position: relative;
+overflow: hidden;
+padding: 0 5%;
+}
+
+.hero::before {
+content: '';
+position: absolute;
+width: 600px;
+height: 600px;
+background: radial-gradient(circle, rgba(255,107,157,0.1) 0%, transparent 70%);
+border-radius: 50%;
+top: -200px;
+right: -200px;
+animation: float 6s ease-in-out infinite;
+}
+
+.hero::after {
+content: '';
+position: absolute;
+width: 400px;
+height: 400px;
+background: radial-gradient(circle, rgba(196,69,105,0.08) 0%, transparent 70%);
+border-radius: 50%;
+bottom: -100px;
+left: -100px;
+animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+0%, 100% { transform: translate(0, 0); }
+50% { transform: translate(30px, -30px); }
+}
+
+.hero-content {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 50px;
+align-items: center;
+max-width: 1200px;
+width: 100%;
+z-index: 1;
+}
+
+.hero-text h1 {
+font-family: 'Playfair Display', serif;
+font-size: 3.5rem;
+color: var(--dark);
+line-height: 1.2;
+margin-bottom: 20px;
+opacity: 0;
+animation: fadeInUp 1s ease forwards 0.3s;
+}
+
+.hero-text h1 span {
+color: var(--primary);
+display: inline-block;
+animation: colorPulse 3s ease-in-out infinite;
+}
+
+@keyframes colorPulse {
+0%, 100% { color: var(--primary); }
+50% { color: var(--secondary); }
+}
+
+.hero-text p {
+font-size: 1.1rem;
+color: #666;
+margin-bottom: 30px;
+line-height: 1.8;
+opacity: 0;
+animation: fadeInUp 1s ease forwards 0.5s;
+}
+
+.hero-badges {
+display: flex;
+gap: 15px;
+margin-bottom: 30px;
+opacity: 0;
+animation: fadeInUp 1s ease forwards 0.7s;
+}
+
+.badge {
+background: white;
+padding: 8px 16px;
+border-radius: 25px;
+font-size: 0.85rem;
+font-weight: 500;
+box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+display: flex;
+align-items: center;
+gap: 6px;
+transition: transform 0.3s;
+}
+
+.badge:hover {
+transform: translateY(-3px);
+}
+
+.badge i {
+color: var(--primary);
+}
+
+.cta-buttons {
+display: flex;
+gap: 15px;
+opacity: 0;
+animation: fadeInUp 1s ease forwards 0.9s;
+}
+
+.btn {
+padding: 14px 35px;
+border-radius: 30px;
+font-weight: 600;
+text-decoration: none;
+transition: all 0.3s;
+cursor: pointer;
+border: none;
+font-size: 1rem;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+}
+
+.btn-primary {
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: white;
+box-shadow: 0 10px 30px rgba(255,107,157,0.3);
+}
+
+.btn-primary:hover {
+transform: translateY(-3px);
+box-shadow: 0 15px 40px rgba(255,107,157,0.4);
+}
+
+.btn-secondary {
+background: white;
+color: var(--dark);
+border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover {
+background: var(--primary);
+color: white;
+transform: translateY(-3px);
+}
+
+.hero-image {
+position: relative;
+opacity: 0;
+animation: fadeInRight 1.2s ease forwards 0.5s;
+}
+
+@keyframes fadeInRight {
+from { opacity: 0; transform: translateX(50px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+.hero-image img {
+width: 100%;
+max-width: 500px;
+border-radius: 20px;
+box-shadow: var(--shadow);
+animation: floatImage 4s ease-in-out infinite;
+}
+
+@keyframes floatImage {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-20px); }
+}
+
+.floating-card {
+position: absolute;
+background: white;
+padding: 15px 20px;
+border-radius: 15px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+display: flex;
+align-items: center;
+gap: 10px;
+animation: floatCard 3s ease-in-out infinite;
+}
+
+.floating-card.card-1 {
+top: 20%;
+left: -30px;
+animation-delay: 0s;
+}
+
+.floating-card.card-2 {
+bottom: 20%;
+right: -20px;
+animation-delay: 1.5s;
+}
+
+@keyframes floatCard {
+0%, 100% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+.floating-card img {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+object-fit: cover;
+box-shadow: none;
+animation: none;
+}
+
+.floating-card span {
+font-size: 0.85rem;
+font-weight: 600;
+color: var(--dark);
+}
+
+.floating-card small {
+font-size: 0.7rem;
+color: #888;
+}
+
+/* Why Choose Us */
+.why-section {
+padding: 80px 5%;
+background: white;
+}
+
+.section-header {
+text-align: center;
+margin-bottom: 50px;
+}
+
+.section-header h2 {
+font-family: 'Playfair Display', serif;
+font-size: 2.5rem;
+color: var(--dark);
+margin-bottom: 15px;
+}
+
+.section-header p {
+color: #888;
+font-size: 1.1rem;
+}
+
+.why-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 30px;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.why-card {
+background: var(--light);
+padding: 40px 30px;
+border-radius: 20px;
+text-align: center;
+transition: all 0.4s;
+position: relative;
+overflow: hidden;
+}
+
+.why-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 5px;
+background: linear-gradient(90deg, var(--primary), var(--secondary));
+transform: scaleX(0);
+transition: transform 0.4s;
+}
+
+.why-card:hover::before {
+transform: scaleX(1);
+}
+
+.why-card:hover {
+transform: translateY(-10px);
+box-shadow: var(--shadow);
+}
+
+.why-icon {
+width: 70px;
+height: 70px;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 20px;
+color: white;
+font-size: 1.5rem;
+transition: transform 0.3s;
+}
+
+.why-card:hover .why-icon {
+transform: rotateY(360deg);
+}
+
+.why-card h3 {
+font-size: 1.2rem;
+margin-bottom: 10px;
+color: var(--dark);
+}
+
+.why-card p {
+font-size: 0.9rem;
+color: #666;
+line-height: 1.6;
+}
+
+/* Products Section */
+.products-section {
+padding: 80px 5%;
+background: linear-gradient(to bottom, var(--light), white);
+}
+
+.products-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 30px;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.product-card {
+background: white;
+border-radius: 20px;
+overflow: hidden;
+box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+transition: all 0.4s;
+position: relative;
+}
+
+.product-card:hover {
+transform: translateY(-10px);
+box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.product-badge {
+position: absolute;
+top: 15px;
+left: 15px;
+background: var(--accent);
+color: white;
+padding: 5px 12px;
+border-radius: 20px;
+font-size: 0.75rem;
+font-weight: 600;
+z-index: 2;
+animation: pulse 2s infinite;
+}
+
+.product-badge.hot {
+background: #e74c3c;
+}
+
+.product-badge.new {
+background: #27ae60;
+}
+
+.product-image {
+position: relative;
+overflow: hidden;
+height: 250px;
+}
+
+.product-image img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.5s;
+}
+
+.product-card:hover .product-image img {
+transform: scale(1.1);
+}
+
+.product-overlay {
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+padding: 20px;
+display: flex;
+justify-content: center;
+gap: 10px;
+transform: translateY(100%);
+transition: transform 0.4s;
+}
+
+.product-card:hover .product-overlay {
+transform: translateY(0);
+}
+
+.overlay-btn {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+background: white;
+border: none;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+transition: all 0.3s;
+color: var(--dark);
+}
+
+.overlay-btn:hover {
+background: var(--primary);
+color: white;
+transform: scale(1.1);
+}
+
+.product-info {
+padding: 25px;
+}
+
+.product-category {
+color: var(--primary);
+font-size: 0.8rem;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 8px;
+}
+
+.product-name {
+font-size: 1.1rem;
+font-weight: 600;
+color: var(--dark);
+margin-bottom: 10px;
+}
+
+.product-desc {
+font-size: 0.85rem;
+color: #888;
+margin-bottom: 15px;
+line-height: 1.5;
+}
+
+.product-footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.product-price {
+font-size: 1.3rem;
+font-weight: 700;
+color: var(--secondary);
+}
+
+.product-price .original {
+font-size: 0.9rem;
+color: #bbb;
+text-decoration: line-through;
+margin-left: 8px;
+}
+
+.add-to-cart {
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: white;
+border: none;
+padding: 10px 20px;
+border-radius: 25px;
+cursor: pointer;
+font-weight: 600;
+transition: all 0.3s;
+display: flex;
+align-items: center;
+gap: 5px;
+}
+
+.add-to-cart:hover {
+transform: scale(1.05);
+box-shadow: 0 5px 20px rgba(255,107,157,0.4);
+}
+
+/* Testimonials */
+.testimonials {
+padding: 80px 5%;
+background: white;
+}
+
+.testimonial-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 30px;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.testimonial-card {
+background: var(--light);
+padding: 30px;
+border-radius: 20px;
+position: relative;
+transition: all 0.4s;
+}
+
+.testimonial-card:hover {
+transform: translateY(-5px);
+box-shadow: var(--shadow);
+}
+
+.testimonial-card::before {
+content: '"';
+font-family: 'Playfair Display', serif;
+font-size: 4rem;
+color: var(--primary);
+opacity: 0.3;
+position: absolute;
+top: 10px;
+left: 20px;
+}
+
+.testimonial-text {
+font-style: italic;
+color: #555;
+line-height: 1.8;
+margin-bottom: 20px;
+position: relative;
+z-index: 1;
+}
+
+.testimonial-author {
+display: flex;
+align-items: center;
+gap: 15px;
+}
+
+.author-avatar {
+width: 50px;
+height: 50px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-weight: 600;
+font-size: 1.2rem;
+}
+
+.author-info h4 {
+font-size: 1rem;
+color: var(--dark);
+}
+
+.author-info span {
+font-size: 0.8rem;
+color: #888;
+}
+
+.stars {
+color: var(--accent);
+margin-top: 5px;
+}
+
+/* Stats Section */
+.stats {
+padding: 60px 5%;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: white;
+}
+
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 30px;
+max-width: 1000px;
+margin: 0 auto;
+text-align: center;
+}
+
+.stat-item h3 {
+font-size: 2.5rem;
+font-weight: 700;
+margin-bottom: 5px;
+}
+
+.stat-item p {
+font-size: 0.9rem;
+opacity: 0.9;
+}
+
+/* Contact / Footer */
+.contact-section {
+padding: 80px 5% 40px;
+background: var(--dark);
+color: white;
+}
+
+.footer-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 40px;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.footer-brand h3 {
+font-family: 'Playfair Display', serif;
+font-size: 1.8rem;
+color: var(--primary);
+margin-bottom: 15px;
+}
+
+.footer-brand p {
+color: #aaa;
+line-height: 1.8;
+font-size: 0.9rem;
+}
+
+.footer-links h4 {
+font-size: 1.1rem;
+margin-bottom: 20px;
+color: white;
+}
+
+.footer-links ul {
+list-style: none;
+}
+
+.footer-links li {
+margin-bottom: 10px;
+}
+
+.footer-links a {
+color: #aaa;
+text-decoration: none;
+transition: color 0.3s;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.footer-links a:hover {
+color: var(--primary);
+}
+
+.footer-contact h4 {
+font-size: 1.1rem;
+margin-bottom: 20px;
+}
+
+.contact-item {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 15px;
+color: #aaa;
+font-size: 0.9rem;
+}
+
+.contact-item i {
+color: var(--primary);
+font-size: 1.1rem;
+}
+
+.social-links {
+display: flex;
+gap: 15px;
+margin-top: 20px;
+}
+
+.social-links a {
+width: 45px;
+height: 45px;
+border-radius: 50%;
+background: rgba(255,255,255,0.1);
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-size: 1.2rem;
+transition: all 0.3s;
+text-decoration: none;
+}
+
+.social-links a:hover {
+background: var(--primary);
+transform: translateY(-5px);
+}
+
+.footer-bottom {
+border-top: 1px solid rgba(255,255,255,0.1);
+margin-top: 50px;
+padding-top: 30px;
+text-align: center;
+color: #888;
+font-size: 0.85rem;
+}
+
+.phone-highlight {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+background: rgba(255,107,157,0.2);
+padding: 10px 20px;
+border-radius: 30px;
+margin-top: 15px;
+border: 1px solid var(--primary);
+}
+
+.phone-highlight i {
+color: var(--primary);
+font-size: 1.2rem;
+}
+
+.phone-highlight span {
+color: white;
+font-weight: 600;
+font-size: 1.1rem;
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float {
+position: fixed;
+bottom: 30px;
+right: 30px;
+width: 60px;
+height: 60px;
+background: #25d366;
+color: white;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.8rem;
+box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+cursor: pointer;
+z-index: 999;
+transition: all 0.3s;
+text-decoration: none;
+animation: whatsappPulse 2s infinite;
+}
+
+@keyframes whatsappPulse {
+0%, 100% { box-shadow: 0 5px 20px rgba(37,211,102,0.4); }
+50% { box-shadow: 0 5px 30px rgba(37,211,102,0.6); transform: scale(1.05); }
+}
+
+.whatsapp-float:hover {
+transform: scale(1.1);
+}
+
+/* Scroll Animation Classes */
+.fade-in {
+opacity: 0;
+transform: translateY(30px);
+transition: all 0.8s ease;
+}
+
+.fade-in.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+display: none;
+font-size: 1.5rem;
+cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+.hero-content {
+grid-template-columns: 1fr;
+text-align: center;
+}
+
+.hero-text h1 {
+font-size: 2.2rem;
+}
+
+.hero-image {
+order: -1;
+}
+
+.nav-links {
+display: none;
+}
+
+.mobile-menu {
+display: block;
+}
+
+.hero-badges {
+justify-content: center;
+flex-wrap: wrap;
+}
+
+.cta-buttons {
+justify-content: center;
+flex-wrap: wrap;
+}
+
+.floating-card {
+display: none;
+}
+}
+
+/* Loading Animation */
+.loader {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: white;
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 9999;
+transition: opacity 0.5s;
+}
+
+.loader.hidden {
+opacity: 0;
+pointer-events: none;
+}
+
+.loader-spinner {
+width: 50px;
+height: 50px;
+border: 3px solid var(--light);
+border-top-color: var(--primary);
+border-radius: 50%;
+animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+to { transform: rotate(360deg); }
+}
+
+/* Notification Toast */
+.toast {
+position: fixed;
+top: 100px;
+right: -300px;
+background: white;
+padding: 20px 25px;
+border-radius: 15px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+display: flex;
+align-items: center;
+gap: 15px;
+z-index: 1001;
+transition: right 0.5s ease;
+max-width: 300px;
+}
+
+.toast.show {
+right: 30px;
+}
+
+.toast-icon {
+width: 40px;
+height: 40px;
+background: #27ae60;
+color: white;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.toast-content h4 {
+font-size: 0.9rem;
+color: var(--dark);
+}
+
+.toast-content p {
+font-size: 0.8rem;
+color: #888;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+<div class="loader-spinner"></div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+<div class="toast-icon"><i class="fas fa-check"></i></div>
+<div class="toast-content">
+<h4>Added to Cart!</h4>
+<p>Item added successfully</p>
+</div>
+</div>
+
+<!-- Navigation -->
+<nav>
+<a href="#" class="logo">
+<i class="fas fa-sparkles"></i>
+GlamHub MUST
+</a>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#why">Why Us</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#testimonials">Reviews</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="cart-icon" onclick="showToast('Cart feature coming soon!')">
+<i class="fas fa-shopping-bag"></i>
+<span class="cart-count" id="cartCount">0</span>
+</div>
+<div class="mobile-menu" onclick="toggleMobileMenu()">
+<i class="fas fa-bars"></i>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="hero-text">
+<h1>Beauty That Fits Your <span>Student Budget</span></h1>
+<p>Welcome to GlamHub MUST — your one-stop beauty shop right here at Mbeya University of Science and Technology. We bring you premium cosmetics, perfumes, skincare, and self-care essentials at prices made for students. Because looking good shouldn't break the bank!</p>
+<div class="hero-badges">
+<div class="badge"><i class="fas fa-truck"></i> Free Campus Delivery</div>
+<div class="badge"><i class="fas fa-shield-alt"></i> 100% Authentic</div>
+<div class="badge"><i class="fas fa-tag"></i> Student Prices</div>
+</div>
+<div class="cta-buttons">
+<a href="#products" class="btn btn-primary">
+<i class="fas fa-shopping-bag"></i> Shop Now
+</a>
+<a href="#why" class="btn btn-secondary">
+<i class="fas fa-info-circle"></i> Learn More
+</a>
+</div>
+</div>
+<div class="hero-image">
+<img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/ea9eb53d623754c1492d46d9797e02204a17fd29.jpg" alt="Beauty Products Collection">
+<div class="floating-card card-1">
+<img src="https://kimi-web-img.moonshot.cn/img/assets.teenvogue.com/7fb2afcfd825a1d4010486881c05a5d00507f028.png" alt="Perfume">
+<div>
+<span>Top Rated</span><br>
+<small>50+ Reviews</small>
+</div>
+</div>
+<div class="floating-card card-2">
+<img src="https://kimi-web-img.moonshot.cn/img/cdn.thewirecutter.com/ce75cc369954b19a8bf0d6e514665532f570dcbe.jpg" alt="Cosmetics">
+<div>
+<span>Best Seller</span><br>
+<small>This Week</small>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-section" id="why">
+<div class="section-header fade-in">
+<h2>Why Shop With Us?</h2>
+<p>We understand the life of a MUST student — busy schedules, tight budgets, and the need to look flawless for lectures, events, and hangouts.</p>
+</div>
+<div class="why-grid">
+<div class="why-card fade-in">
+<div class="why-icon"><i class="fas fa-graduation-cap"></i></div>
+<h3>Student-Friendly Prices</h3>
+<p>We know student life is expensive. That's why we negotiate the best prices so you can glow up without emptying your pocket money.</p>
+</div>
+<div class="why-card fade-in">
+<div class="why-icon"><i class="fas fa-map-marker-alt"></i></div>
+<h3>Right on Campus</h3>
+<p>No need to travel to town! We're located within Mbeya University, making it super convenient to grab your essentials between classes.</p>
+</div>
+<div class="why-card fade-in">
+<div class="why-icon"><i class="fas fa-certificate"></i></div>
+<h3>100% Genuine Products</h3>
+<p>Say goodbye to fake products! We source directly from trusted suppliers to ensure you get authentic, high-quality cosmetics.</p>
+</div>
+<div class="why-card fade-in">
+<div class="why-icon"><i class="fas fa-heart"></i></div>
+<h3>Curated for You</h3>
+<p>Every product is handpicked with the MUST lady in mind — from long-lasting lipsticks for hot Mbeya days to perfumes that turn heads in the library.</p>
+</div>
+</div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section" id="products">
+<div class="section-header fade-in">
+<h2>Our Beauty Collection</h2>
+<p>Discover affordable luxury — perfumes, skincare, makeup & more!</p>
+</div>
+<div class="products-grid">
+<!-- Product 1 -->
+<div class="product-card fade-in">
+<span class="product-badge hot">HOT</span>
+<div class="product-image">
+<img src="https://kimi-web-img.moonshot.cn/img/assets.teenvogue.com/7fb2afcfd825a1d4010486881c05a5d00507f028.png" alt="Perfumes Collection">
+<div class="product-overlay">
+<button class="overlay-btn" onclick="addToCart('Elegant Perfume Set')"><i class="fas fa-shopping-bag"></i></button>
+<button class="overlay-btn"><i class="fas fa-heart"></i></button>
+<button class="overlay-btn"><i class="fas fa-eye"></i></button>
+</div>
+</div>
+<div class="product-info">
+<div class="product-category">Perfumes</div>
+<h3 class="product-name">Elegant Perfume Collection</h3>
+<p class="product-desc">Long-lasting fragrances perfect for classes and weekend outings. Sweet, floral, and musky notes available.</p>
+<div class="product-footer">
+<div class="product-price">TSh 15,000 <span class="original">TSh 25,000</span></div>
+<button class="add-to-cart" onclick="addToCart('Elegant Perfume Collection')">
+<i class="fas fa-plus"></i> Add
+</button>
+</div>
+</div>
+</div>
+
+<!-- Product 2 -->
+<div class="product-card fade-in">
+<span class="product-badge new">NEW</span>
+<div class="product-image">
+<img src="https://kimi-web-img.moonshot.cn/img/cdn.thewirecutter.com/ce75cc369954b19a8bf0d6e514665532f570dcbe.jpg" alt="Makeup Set">
+<div class="product-overlay">
+<button class="overlay-btn" onclick="addToCart('Student Makeup Kit')"><i class="fas fa-shopping-bag"></i></button>
+<button class="overlay-btn"><i class="fas fa-heart"></i></button>
+<button class="overlay-btn"><i class="fas fa-eye"></i></button>
+</div>
+</div>
+<div class="product-info">
+<div class="product-category">Makeup</div>
+<h3 class="product-name">Student Makeup Starter Kit</h3>
+<p class="product-desc">Everything you need to slay! Includes foundation, powder, blush, and brushes — all student-budget friendly.</p>
+<div class="product-footer">
+<div class="product-price">TSh 22,000 <span class="original">TSh 35,000</span></div>
+<button class="add-to-cart" onclick="addToCart('Student Makeup Starter Kit')">
+<i class="fas fa-plus"></i> Add
+</button>
+</div>
+</div>
+</div>
+
+<!-- Product 3 -->
+<div class="product-card fade-in">
+<div class="product-image">
+<img src="https://kimi-web-img.moonshot.cn/img/www.parents.com/58bb7bd253e4ac4f3b86f73d2ea41a319413bf12.jpg" alt="Skincare">
+<div class="product-overlay">
+<button class="overlay-btn" onclick="addToCart('Glow Skincare Set')"><i class="fas fa-shopping-bag"></i></button>
+<button class="overlay-btn"><i class="fas fa-heart"></i></button>
+<button class="overlay-btn"><i class="fas fa-eye"></i></button>
+</div>
+</div>
+<div class="product-info">
+<div class="product-category">Skincare</div>
+<h3 class="product-name">Daily Glow Skincare Set</h3>
+<p class="product-desc">Cleanser, toner, and moisturizer trio. Keep your skin hydrated and glowing even during exam season stress!</p>
+<div class="product-footer">
+<div class="product-price">TSh 18,500</div>
+<button class="add-to-cart" onclick="addToCart('Daily Glow Skincare Set')">
+<i class="fas fa-plus"></i> Add
+</button>
+</div>
+</div>
+</div>
+
+<!-- Product 4 -->
+<div class="product-card fade-in">
+<span class="product-badge hot">HOT</span>
+<div class="product-image">
+<img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/ee09e975f1a6435a115035c89037f8aedeb42db6.jpg" alt="Lipstick">
+<div class="product-overlay">
+<button class="overlay-btn" onclick="addToCart('Matte Lipstick Set')"><i class="fas fa-shopping-bag"></i></button>
+<button class="overlay-btn"><i class="fas fa-heart"></i></button>
+<button class="overlay-btn"><i class="fas fa-eye"></i></button>
+</div>
+</div>
+<div class="product-info">
+<div class="product-category">Lip Care</div>
+<h3 class="product-name">Matte Lipstick Collection</h3>
+<p class="product-desc">Bold, beautiful, and long-lasting. 6 stunning shades from nude to red — perfect for every occasion at MUST.</p>
+<div class="product-footer">
+<div class="product-price">TSh 8,000 <span class="original">TSh 12,000</span></div>
+<button class="add-to-cart" onclick="addToCart('Matte Lipstick Collection')">
+<i class="fas fa-plus"></i> Add
+</button>
+</div>
+</div>
+</div>
+
+<!-- Product 5 -->
+<div class="product-card fade-in">
+<div class="product-image">
+<img src="https://kimi-web-img.moonshot.cn/img/hips.hearstapps.com/e6d86d8edd67b30ad2943bd049a3450ca727c51a.png" alt="Body Lotion">
+<div class="product-overlay">
+<button class="overlay-btn" onclick="addToCart('Body Lotion Set')"><i class="fas fa-shopping-bag"></i></button>
+<button class="overlay-btn"><i class="fas fa-heart"></i></button>
+<button class="overlay-btn"><i class="fas fa-eye"></i></button>
+</div>
+</div>
+<div class="product-info">
+<div class="product-category">Body Care</div>
+<h3 class="product-name">Silky Body Lotion & Oil</h3>
+<p class="product-desc">Nourishing body lotion and essential oils to keep your skin soft and smelling amazing all day in the Mbeya sun.</p>
+<div class="product-footer">
+<div class="product-price">TSh 12,000</div>
+<button class="add-to-cart" onclick="addToCart('Silky Body Lotion & Oil')">
+<i class="fas fa-plus"></i> Add
+</button>
+</div>
+</div>
+</div>
+
+<!-- Product 6 -->
+<div class="product-card fade-in">
+<span class="product-badge new">NEW</span>
+<div class="product-image">
+<img src="https://kimi-web-img.moonshot.cn/img/media.allure.com/6cb1b08fca6ff0d57dc663ea48a03f0ed3104335.jpg" alt="Makeup Brushes">
+<div class="product-overlay">
+<button class="overlay-btn" onclick="addToCart('Brush Set')"><i class="fas fa-shopping-bag"></i></button>
+<button class="overlay-btn"><i class="fas fa-heart"></i></button>
+<button class="overlay-btn"><i class="fas fa-eye"></i></button>
+</div>
+</div>
+<div class="product-info">
+<div class="product-category">Tools</div>
+<h3 class="product-name">Pro Makeup Brush Set</h3>
+<p class="product-desc">10-piece premium brush set for flawless application. Soft bristles, easy to clean, and durable for daily use.</p>
+<div class="product-footer">
+<div class="product-price">TSh 16,000 <span class="original">TSh 24,000</span></div>
+<button class="add-to-cart" onclick="addToCart('Pro Makeup Brush Set')">
+<i class="fas fa-plus"></i> Add
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+<div class="stats-grid">
+<div class="stat-item">
+<h3 class="counter" data-target="500">0</h3>
+<p>Happy MUST Customers</p>
+</div>
+<div class="stat-item">
+<h3 class="counter" data-target="50">0</h3>
+<p>Beauty Products</p>
+</div>
+<div class="stat-item">
+<h3 class="counter" data-target="99">0</h3>
+<p>% Satisfaction Rate</p>
+</div>
+<div class="stat-item">
+<h3 class="counter" data-target="24">0</h3>
+<p>Hour Delivery</p>
+</div>
+</div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+<div class="section-header fade-in">
+<h2>What MUST Ladies Say</h2>
+<p>Real reviews from real students at Mbeya University</p>
+</div>
+<div class="testimonial-grid">
+<div class="testimonial-card fade-in">
+<p class="testimonial-text">GlamHub MUST is a lifesaver! I used to spend so much going to town for cosmetics. Now I get everything right here on campus at amazing prices. The perfumes are authentic and last all day!</p>
+<div class="testimonial-author">
+<div class="author-avatar">SN</div>
+<div class="author-info">
+<h4>Sarah Ngowi</h4>
+<span>ICT Student, Year 3</span>
+<div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+</div>
+</div>
+</div>
+<div class="testimonial-card fade-in">
+<p class="testimonial-text">The makeup kit I bought was perfect for my budget and the quality is incredible. I get compliments every time I wear the lipstick to class. Best beauty plug at MUST!</p>
+<div class="testimonial-author">
+<div class="author-avatar">JM</div>
+<div class="author-info">
+<h4>Joyce Mwakalinga</h4>
+<span>Engineering Student, Year 2</span>
+<div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+</div>
+</div>
+</div>
+<div class="testimonial-card fade-in">
+<p class="testimonial-text">I love that they understand student needs. The skincare set helped clear my skin before my presentation week. Fast delivery and super friendly service. Highly recommend!</p>
+<div class="testimonial-author">
+<div class="author-avatar">AM</div>
+<div class="author-info">
+<h4>Anna Mwambene</h4>
+<span>Business Student, Year 1</span>
+<div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Footer / Contact -->
+<section class="contact-section" id="contact">
+<div class="footer-grid">
+<div class="footer-brand">
+<h3><i class="fas fa-sparkles"></i> GlamHub MUST</h3>
+<p>Your trusted beauty partner at Mbeya University of Science and Technology. We believe every student deserves to look and feel beautiful without financial stress.</p>
+<div class="phone-highlight">
+<i class="fas fa-phone-alt"></i>
+<span>0742 947 568</span>
+</div>
+</div>
+<div class="footer-links">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+<li><a href="#products"><i class="fas fa-chevron-right"></i> Shop Products</a></li>
+<li><a href="#why"><i class="fas fa-chevron-right"></i> Why Choose Us</a></li>
+<li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Reviews</a></li>
+</ul>
+</div>
+<div class="footer-links">
+<h4>Categories</h4>
+<ul>
+<li><a href="#"><i class="fas fa-chevron-right"></i> Perfumes & Fragrances</a></li>
+<li><a href="#"><i class="fas fa-chevron-right"></i> Skincare & Lotions</a></li>
+<li><a href="#"><i class="fas fa-chevron-right"></i> Makeup & Cosmetics</a></li>
+<li><a href="#"><i class="fas fa-chevron-right"></i> Hair Care Products</a></li>
+</ul>
+</div>
+<div class="footer-contact">
+<h4>Contact Us</h4>
+<div class="contact-item">
+<i class="fas fa-map-marker-alt"></i>
+<span>Mbeya University of Science and Technology, Tanzania</span>
+</div>
+<div class="contact-item">
+<i class="fas fa-phone-alt"></i>
+<span>+255 742 947 568</span>
+</div>
+<div class="contact-item">
+<i class="fas fa-envelope"></i>
+<span>glamhub@must.ac.tz</span>
+</div>
+<div class="contact-item">
+<i class="fas fa-clock"></i>
+<span>Mon - Sat: 8:00 AM - 8:00 PM</span>
+</div>
+<div class="social-links">
+<a href="#" onclick="showToast('Facebook page coming soon!')" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+<a href="#" onclick="showToast('Instagram page coming soon!')" title="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="#" onclick="showToast('WhatsApp chat coming soon!')" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p> GlamHub MUST. Made with <i class="fas fa-heart" style="color: var(--primary);"></i> for Mbeya University Ladies. All rights reserved.</p>
+</div>
+</section>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/255742947568" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+setTimeout(() => {
+document.getElementById('loader').classList.add('hidden');
+}, 1000);
+});
+
+// Scroll Animations
+const observerOptions = {
+threshold: 0.1,
+rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('visible');
+}
+});
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Counter Animation
+const counterObserver = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+const counter = entry.target;
+const target = parseInt(counter.getAttribute('data-target'));
+const duration = 2000;
+const step = target / (duration / 16);
+let current = 0;
+
+const updateCounter = () => {
+current += step;
+if (current < target) {
+counter.textContent = Math.floor(current);
+requestAnimationFrame(updateCounter);
+} else {
+counter.textContent = target;
+}
+};
+
+updateCounter();
+counterObserver.unobserve(counter);
+}
+});
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter').forEach(counter => counterObserver.observe(counter));
+
+// Cart Functionality
+let cartCount = 0;
+function addToCart(productName) {
+cartCount++;
+document.getElementById('cartCount').textContent = cartCount;
+
+// Animate cart
+const cartIcon = document.querySelector('.cart-icon');
+cartIcon.style.transform = 'scale(1.3)';
+setTimeout(() => cartIcon.style.transform = 'scale(1)', 300);
+
+showToast(${productName} added to cart!`);
+}
+
+// Toast Notification
+function showToast(message) {
+const toast = document.getElementById('toast');
+toast.querySelector('p').textContent = message;
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Smooth Scroll for Navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function (e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+target.scrollIntoView({
+behavior: 'smooth',
+block: 'start'
+});
+}
+});
+});
+
+// Mobile Menu Toggle
+function toggleMobileMenu() {
+const navLinks = document.querySelector('.nav-links');
+navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+navLinks.style.position = 'absolute';
+navLinks.style.top = '70px';
+navLinks.style.left = '0';
+navLinks.style.right = '0';
+navLinks.style.background = 'white';
+navLinks.style.flexDirection = 'column';
+navLinks.style.padding = '20px';
+navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+}
+
+// Parallax Effect for Hero
+window.addEventListener('scroll', () => {
+const scrolled = window.pageYOffset;
+const hero = document.querySelector('.hero');
+if (hero) {
+hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
+}
+});
+
+// Dynamic Year in Footer
+document.querySelector('.footer-bottom p').innerHTML =
+${new Date().getFullYear()} GlamHub MUST. Made with <i class="fas fa-heart" style="color: var(--primary);"></i> for Mbeya University Ladies. All rights reserved.`;
+</script>
+</body>
+</html>
